@@ -16,7 +16,7 @@ def gerar_corpus(destino):
         "um_byte.bin": b"A",
         "byte_repetido.bin": b"Z" * 100_000,
         "texto.txt": _texto_de_codigo_fonte(),
-        "imagem.bmp": _bmp_gradiente(256, 256),
+        "imagem.bmp": _bmp_blocos_coloridos(256, 256),
         "binario.bin": random.Random(54).randbytes(300_000),
     }
 
@@ -33,9 +33,8 @@ def _texto_de_codigo_fonte():
     return "\n".join(partes).encode("utf-8") * 3
 
 
-def _bmp_gradiente(largura, altura):
-    bytes_por_linha = largura * 3
-    tamanho_pixels = bytes_por_linha * altura
+def _bmp_blocos_coloridos(largura, altura, tamanho_bloco=32):
+    tamanho_pixels = largura * 3 * altura
     tamanho_cabecalhos = 14 + 40
     cabecalho = b"BM" + struct.pack("<IHHI", tamanho_cabecalhos + tamanho_pixels, 0, 0, tamanho_cabecalhos)
     info = struct.pack("<IiiHHIIiiII", 40, largura, altura, 1, 24, 0, tamanho_pixels, 2835, 2835, 0, 0)
@@ -43,7 +42,9 @@ def _bmp_gradiente(largura, altura):
     pixels = bytearray()
     for linha in range(altura):
         for coluna in range(largura):
-            pixels += bytes([coluna % 256, linha % 256, (coluna + linha) % 256])
+            bloco_x = coluna // tamanho_bloco
+            bloco_y = linha // tamanho_bloco
+            pixels += bytes([(bloco_x * 40) % 256, (bloco_y * 40) % 256, 128])
     return cabecalho + info + bytes(pixels)
 
 
