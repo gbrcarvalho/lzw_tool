@@ -30,7 +30,7 @@ class TesteRastroDeCompressao(unittest.TestCase):
 
     def test_cabecalho_do_rastro(self):
         linhas = linhas_do_rastro_de_compressao(b"A")
-        self.assertEqual(linhas[0], "passo string código nova entrada")
+        self.assertEqual(linhas[0], "passo string codigo nova entrada")
 
     def test_sem_receptor_nao_escreve_nada(self):
         saida = io.StringIO()

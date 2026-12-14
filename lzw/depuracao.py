@@ -14,7 +14,7 @@ class FormatadorRastro:
         self._passo_pendente = None
         self._fluxo.write(
             f"{'passo':<{LARGURA_PASSO}} {'string':<{LARGURA_STRING}} "
-            f"{'código':<{LARGURA_CODIGO}} nova entrada\n"
+            f"{'codigo':<{LARGURA_CODIGO}} nova entrada\n"
         )
 
     def __call__(self, evento):
@@ -26,7 +26,7 @@ class FormatadorRastro:
             self._passo_pendente = None
         elif isinstance(evento, EventoDicionarioCheio):
             self._descarregar_pendente()
-            self._fluxo.write(f"-- dicionário cheio ({evento.codigo_limite} códigos): congelado --\n")
+            self._fluxo.write(f"-- dicionario cheio ({evento.codigo_limite} codigos): congelado --\n")
 
     def finalizar(self):
         """Escreve o último passo, que não tem nova entrada."""
