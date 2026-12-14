@@ -1,4 +1,6 @@
-BITS_CODIGO = 12
+from lzw.formato import BITS_CODIGO
+
+
 MASCARA_CODIGO = (1 << BITS_CODIGO) - 1
 MASCARA_BYTE = 0xFF
 
